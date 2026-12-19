@@ -187,6 +187,7 @@ path.ln.anim{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2s var(--ease) 
 .fadein{animation:fi 1.2s ease both}@keyframes fi{from{opacity:0}}
 @media(max-width:600px){.hero h1{font-size:clamp(40px,14.5vw,80px)}.hero h1 span+span{padding-left:0}.mono span{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--faint)}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 2.8em}.top nav a{padding:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}path.ln.anim{stroke-dasharray:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+.hero{min-height:calc(62svh - 64px)}.hero:before{display:none}.hero h1{font-size:clamp(34px,6.4vw,88px)!important;line-height:1;white-space:nowrap;max-width:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -200,10 +201,8 @@ path.ln.anim{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2s var(--ease) 
 <!-- ================= HOME ================= -->
 <section id="v-home" class="view">
   <div class="hero">
-    <div class="gridbg"></div>
-    <svg class="bgc" id="herochart" aria-hidden="true" preserveAspectRatio="none"></svg>
     <div class="wrap">
-      <h1><span>Gaurav</span><span>Purushothaman</span></h1>
+      <h1>Gaurav Purushothaman</h1>
       <a class="cue" href="#projects"><i>&darr;</i>Projects</a>
     </div>
   </div>
@@ -486,8 +485,6 @@ function segs(el, opts, cur, cb) {
 /* ---------- home: hero + thumbnail ---------- */
 const L = D.logit, Lt = L.dates.map(toT);
 const Lshade = L.cash.map(([a, b]) => [toT(a), toT(b) + 86400000]);
-lineChart($('#herochart'), {t: Lt, log: true, bare: true, animate: true, series: () => [
-  {name:'Buy & hold', c:'--s2', v:L.bh}, {name:'Logit model', c:'--s1', v:L.logit}]});
 lineChart($('#thumb'), {t: Lt, log: true, bare: true, animate: true, series: () => [
   {name:'Buy & hold', c:'--s2', v:L.bh}, {name:'Logit model', c:'--s1', v:L.logit}], shade: () => Lshade});
 
